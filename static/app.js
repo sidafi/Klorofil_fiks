@@ -1,23 +1,18 @@
 "use strict";
 const $ = (id) => document.getElementById(id);
-const HISTORY_KEY = "klorofil_history";
 let stream = null;
 let fotoSekarang = null;   // Blob foto yang sedang dianalisis
 let hasilSekarang = null;  // JSON respons /predict
 let layarSekarang = "beranda";
-let layarAsal = "beranda"; // untuk tombol Kembali di Tutorial dan History
 
 /* ---------- Navigasi layar ---------- */
 function tampilkan(nama) {
-  if (nama === "tutorial" || nama === "history") layarAsal = layarSekarang === nama ? layarAsal : layarSekarang;
   layarSekarang = nama;
   document.querySelectorAll(".layar").forEach((l) => l.classList.toggle("aktif", l.id === nama));
   window.scrollTo(0, 0);
   if (nama === "kamera") nyalakanKamera(); else matikanKamera();
-  if (nama === "history") renderHistory();
 }
 document.querySelectorAll("[data-layar]").forEach((b) => b.addEventListener("click", () => tampilkan(b.dataset.layar)));
-document.querySelectorAll("[data-kembali]").forEach((b) => b.addEventListener("click", () => tampilkan(layarAsal)));
 $("btn-mulai").addEventListener("click", () => tampilkan("kamera"));
 $("btn-ulang").addEventListener("click", () => tampilkan("kamera"));
 
@@ -74,7 +69,6 @@ async function analisis(blob) {
   const status = $("status");
   status.hidden = false; status.classList.remove("gagal"); status.textContent = "Menganalisis foto...";
   $("skor").hidden = true; $("dummy").hidden = true;
-  $("btn-simpan").disabled = true; $("btn-simpan").textContent = "Simpan ke History";
 
   const form = new FormData();
   form.append("image", blob, "daun.jpg");
@@ -141,58 +135,17 @@ function isiHasil(d) {
   const kond = $("daftar-kondisi"); kond.replaceChildren();
   kond.append(baris(k.label, k.confidence, true), baris(lawan, 1 - k.confidence, false));
 
-  $("btn-simpan").disabled = false;
 }
 
-/* ---------- History (localStorage, per peramban) ---------- */
-function bacaHistory() {
-  try { return JSON.parse(localStorage.getItem(HISTORY_KEY)) || []; } catch { return []; }
-}
-function kecilkan(blob, sisi = 112) {
-  return new Promise((ok) => {
-    const img = new Image();
-    const url = URL.createObjectURL(blob);
-    img.onload = () => {
-      const c = document.createElement("canvas"); c.width = c.height = sisi;
-      const s = Math.min(img.width, img.height);
-      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, sisi, sisi);
-      URL.revokeObjectURL(url);
-      ok(c.toDataURL("image/jpeg", 0.7));
-    };
-    img.src = url;
-  });
-}
-$("btn-simpan").addEventListener("click", async () => {
-  if (!hasilSekarang) return;
-  const d = hasilSekarang;
-  const item = {
-    waktu: new Date().toLocaleString("id-ID"),
-    foto: await kecilkan(fotoSekarang),
-    jenis: d.jenis.yakin ? bersihkan(d.jenis.label) : "Tidak dikenali",
-    kondisi: d.kesehatan.yakin ? bersihkan(d.kesehatan.label) : "Belum pasti",
-    pJenis: persen(d.jenis.confidence),
-    pKondisi: persen(d.kesehatan.confidence),
-  };
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify([item, ...bacaHistory()].slice(0, 20)));
-    $("btn-simpan").textContent = "Tersimpan"; $("btn-simpan").disabled = true;
-  } catch {
-    $("status").hidden = false; $("status").classList.add("gagal");
-    $("status").textContent = "History tidak bisa disimpan di peramban ini.";
-  }
-});
-function renderHistory() {
-  const ul = $("daftar-history"); ul.replaceChildren();
-  const data = bacaHistory();
-  $("btn-hapus-semua").hidden = !data.length;
-  if (!data.length) { const li = document.createElement("li"); li.textContent = "Belum ada hasil tersimpan."; ul.append(li); return; }
-  data.forEach((it) => {
-    const li = document.createElement("li");
-    const img = document.createElement("img"); img.src = it.foto; img.alt = "";
-    const t = document.createElement("div"); t.textContent = `${it.jenis}${it.pJenis ? " " + it.pJenis : ""}, ${it.kondisi.toLowerCase()}${it.pKondisi ? " " + it.pKondisi : ""} (${it.waktu})`;
-    li.append(img, t); ul.append(li);
-  });
-}
-$("btn-hapus-semua").addEventListener("click", () => {
-  if (confirm("Hapus semua history di perangkat ini?")) { localStorage.removeItem(HISTORY_KEY); renderHistory(); }
+/* ---------- Pop up (Tutorial dan FAQ, Jenis yang dikenali) ---------- */
+document.querySelectorAll("[data-buka]").forEach((b) => b.addEventListener("click", () => $(b.dataset.buka).showModal()));
+document.querySelectorAll("dialog.modal").forEach((dialog) => {
+  dialog.querySelectorAll("[data-tutup]").forEach((b) => b.addEventListener("click", () => dialog.close()));
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });   // klik di luar kotak = tutup
+  // Akordeon FAQ: membuka satu pertanyaan otomatis menutup yang lain, supaya isi tidak melebihi tinggi pop up
+  const faq = dialog.querySelectorAll("details");
+  dialog.addEventListener("close", () => faq.forEach((d) => { d.open = false; }));
+  faq.forEach((d) => d.addEventListener("toggle", () => {
+    if (d.open) faq.forEach((o) => { if (o !== d) o.open = false; });
+  }));
 });

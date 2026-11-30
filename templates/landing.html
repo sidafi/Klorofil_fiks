@@ -14,11 +14,10 @@
 <!-- Ikon (dipakai ulang lewat <use>) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-tutorial" viewBox="0 0 24 24"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.2" fill="currentColor"/></symbol>
-  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4.5H8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-daun" viewBox="0 0 24 24"><path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M5 19L14 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
   <symbol id="i-galeri" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4 18l5-5 3 3 3-3 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-kembali" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-rumah" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="i-hapus" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="logo-daun" viewBox="0 0 280 230">
     <polygon points="4,111 43,139 158,146 133,227 63,195" fill="#1ba60c"/>
     <polygon points="147,45 222,73 253,157 239,178 133,227 158,146" fill="#4bd63b" stroke="#fffbf7" stroke-width="2" stroke-linejoin="round"/>
@@ -29,8 +28,8 @@
 <!-- Layar 1: Beranda (Desktop - 4) -->
 <section id="beranda" class="layar aktif beranda">
   <header class="bar-atas">
-    <button class="ikon-btn" data-layar="tutorial" aria-label="Tutorial dan FAQ"><span class="kotak"><svg><use href="#i-tutorial"/></svg></span><span class="label">Tutorial</span></button>
-    <button class="ikon-btn" data-layar="history" aria-label="History"><span class="kotak"><svg><use href="#i-history"/></svg></span><span class="label">History</span></button>
+    <button class="ikon-btn" data-buka="tutorial" aria-label="Tutorial dan FAQ"><span class="kotak"><svg><use href="#i-tutorial"/></svg></span><span class="label">Tutorial</span></button>
+    <button class="ikon-btn" data-buka="jenis" aria-label="Jenis yang dikenali"><span class="kotak"><svg><use href="#i-daun"/></svg></span><span class="label">Jenis</span></button>
   </header>
   <div class="tengah">
     <svg class="logo" viewBox="0 0 280 230" role="img" aria-label="Logo Klorofil"><use href="#logo-daun"/></svg>
@@ -45,9 +44,9 @@
 <section id="kamera" class="layar">
   <svg class="latar" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0,120 C240,90 480,70 720,70 C960,70 1200,90 1440,120 V300 H0Z" fill="#86c26a"/><rect x="117.0" y="114.0" width="6.0" height="14.0" fill="#7a4b2b"/><polygon points="120,66.0 100.0,98.0 140.0,98.0" fill="#5aa83f"/><polygon points="120,78.0 94.0,112.0 146.0,112.0" fill="#4f9a38"/><polygon points="120,92.0 88.0,126.0 152.0,126.0" fill="#6dbb4b"/><rect x="187.6" y="110.8" width="4.8" height="11.2" fill="#7a4b2b"/><polygon points="190,72.4 174.0,98.0 206.0,98.0" fill="#5aa83f"/><polygon points="190,82.0 169.2,109.2 210.8,109.2" fill="#4f9a38"/><polygon points="190,93.2 164.4,120.4 215.6,120.4" fill="#6dbb4b"/><rect x="1247.0" y="106.0" width="6.0" height="14.0" fill="#7a4b2b"/><polygon points="1250,58.0 1230.0,90.0 1270.0,90.0" fill="#5aa83f"/><polygon points="1250,70.0 1224.0,104.0 1276.0,104.0" fill="#4f9a38"/><polygon points="1250,84.0 1218.0,118.0 1282.0,118.0" fill="#6dbb4b"/><rect x="1317.6" y="114.8" width="4.8" height="11.2" fill="#7a4b2b"/><polygon points="1320,76.4 1304.0,102.0 1336.0,102.0" fill="#5aa83f"/><polygon points="1320,86.0 1299.2,113.2 1340.8,113.2" fill="#4f9a38"/><polygon points="1320,97.2 1294.4,124.4 1345.6,124.4" fill="#6dbb4b"/><path d="M0,190 C300,150 520,140 720,140 C920,140 1140,150 1440,190 V300 H0Z" fill="#a1d683"/><path d="M692,141 C704,140 740,140 752,141 C772,200 806,262 842,300 H598 C650,262 680,200 692,141Z" fill="#dfe47e"/><circle cx="150" cy="205" r="21.6" fill="#6fae55"/><circle cx="126.0" cy="212.2" r="16.8" fill="#7bbd5e"/><circle cx="174.0" cy="212.2" r="16.8" fill="#7bbd5e"/><circle cx="1290" cy="202" r="21.6" fill="#6fae55"/><circle cx="1266.0" cy="209.2" r="16.8" fill="#7bbd5e"/><circle cx="1314.0" cy="209.2" r="16.8" fill="#7bbd5e"/><path d="M0,262 C300,238 560,236 840,246 C1080,254 1260,240 1440,232 V300 H0Z" fill="#b5e48f"/><path d="M330,268 l-4,-12 M330,268 l0,-14 M330,268 l4,-12" stroke="#6fae55" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M560,258 l-4,-12 M560,258 l0,-14 M560,258 l4,-12" stroke="#6fae55" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M1100,262 l-4,-12 M1100,262 l0,-14 M1100,262 l4,-12" stroke="#6fae55" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M1380,254 l-4,-12 M1380,254 l0,-14 M1380,254 l4,-12" stroke="#6fae55" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>
   <header class="bar-atas">
-    <button class="ikon-btn" data-layar="tutorial" aria-label="Tutorial dan FAQ"><span class="kotak"><svg><use href="#i-tutorial"/></svg></span><span class="label">Tutorial</span></button>
+    <button class="ikon-btn" data-buka="tutorial" aria-label="Tutorial dan FAQ"><span class="kotak"><svg><use href="#i-tutorial"/></svg></span><span class="label">Tutorial</span></button>
     <p class="tips">Tips foto: 1 daun, latar polos, cahaya cukup, tidak buram</p>
-    <button class="ikon-btn" data-layar="history" aria-label="History"><span class="kotak"><svg><use href="#i-history"/></svg></span><span class="label">History</span></button>
+    <button class="ikon-btn" data-buka="jenis" aria-label="Jenis yang dikenali"><span class="kotak"><svg><use href="#i-daun"/></svg></span><span class="label">Jenis</span></button>
   </header>
   <div class="bingkai">
     <video id="video" autoplay playsinline muted></video>
@@ -70,7 +69,7 @@
   <header class="bar-atas">
     <button class="ikon-btn" data-layar="beranda" aria-label="Kembali ke beranda"><span class="kotak"><svg><use href="#i-rumah"/></svg></span><span class="label">Beranda</span></button>
     <h2 class="judul-halaman">Output</h2>
-    <button class="ikon-btn" data-layar="history" aria-label="History"><span class="kotak"><svg><use href="#i-history"/></svg></span><span class="label">History</span></button>
+    <button class="ikon-btn" data-buka="jenis" aria-label="Jenis yang dikenali"><span class="kotak"><svg><use href="#i-daun"/></svg></span><span class="label">Jenis</span></button>
   </header>
   <div class="isi-hasil">
     <figure class="gambar"><img id="gambar-hasil" alt="Foto daun yang dianalisis"></figure>
@@ -101,50 +100,58 @@
         <p id="peringatan" class="catatan peringatan" hidden></p>
       </div>
       <p id="dummy" class="catatan peringatan" hidden>Ini hasil contoh, model belum aktif di server.</p>
-      <button id="btn-simpan" class="tombol" disabled>Simpan ke History</button>
       <button id="btn-ulang" class="tombol hijau">Foto ulang</button>
     </div>
   </div>
 </section>
 
-<!-- Layar 4: Tutorial dan FAQ -->
-<section id="tutorial" class="layar halaman-teks">
-  <header class="bar-atas">
-    <button class="ikon-btn" data-kembali aria-label="Kembali"><span class="kotak"><svg><use href="#i-kembali"/></svg></span><span class="label">Kembali</span></button>
-    <h2 class="judul-halaman">Tutorial dan FAQ</h2>
-    <span class="ruang-ikon"></span>
-  </header>
-  <div class="isi-teks">
+<!-- Pop up: Jenis yang dikenali -->
+<dialog id="jenis" class="modal lebar" aria-labelledby="judul-jenis">
+  <div class="modal-kepala">
+    <h2 id="judul-jenis">Jenis yang dikenali</h2>
+    <button class="tutup" data-tutup aria-label="Tutup">&times;</button>
+  </div>
+  <div class="modal-isi">
+    <p class="catatan">Klorofil mengenali delapan jenis tanaman. Angka tiap kartu adalah F1 uji (0 sampai 1), ukuran ketepatan model pada data uji. Makin tinggi, makin tepat.</p>
+    <ul class="kartu-jenis">
+      <li><b>Paprika / Cabai</b><span class="persen">0,89</span><div class="bar kecil"><span style="width:89%"></span></div></li>
+      <li><b>Padi</b><span class="persen">0,85</span><div class="bar kecil"><span style="width:85%"></span></div></li>
+      <li><b>Monstera</b><span class="persen">0,84</span><div class="bar kecil"><span style="width:84%"></span></div></li>
+      <li><b>Kentang</b><span class="persen">0,84</span><div class="bar kecil"><span style="width:84%"></span></div></li>
+      <li><b>Jagung</b><span class="persen">0,83</span><div class="bar kecil"><span style="width:83%"></span></div></li>
+      <li><b>Mangga</b><span class="persen">0,82</span><div class="bar kecil"><span style="width:82%"></span></div></li>
+      <li><b>Jambu biji</b><span class="persen">0,80</span><div class="bar kecil"><span style="width:80%"></span></div></li>
+      <li><b>Tomat</b><span class="persen">0,77</span><div class="bar kecil"><span style="width:77%"></span></div></li>
+      <li><b>Jenis lain (di luar delapan jenis)</b><span class="persen">0,63</span><div class="bar kecil"><span style="width:63%"></span></div></li>
+    </ul>
+    <p class="catatan">Foto berlatar polos lebih akurat daripada foto di lapangan. "Jenis lain" berarti daun di luar delapan jenis tadi dan paling sulit dikenali.</p>
+  </div>
+</dialog>
+
+<!-- Pop up: Tutorial dan FAQ -->
+<dialog id="tutorial" class="modal" aria-labelledby="judul-tutorial">
+  <div class="modal-kepala">
+    <h2 id="judul-tutorial">Tutorial dan FAQ</h2>
+    <button class="tutup" data-tutup aria-label="Tutup">&times;</button>
+  </div>
+  <div class="modal-isi">
     <ol class="langkah">
       <li><b>Tekan Mulai.</b> Izinkan akses kamera, atau pilih foto lewat tombol Galeri.</li>
       <li><b>Foto satu daun saja</b> dengan latar polos, cahaya cukup, dan tidak buram.</li>
       <li><b>Tunggu hasil.</b> Klorofil menampilkan jenis tanaman dan kondisi daun beserta tingkat keyakinannya.</li>
-      <li><b>Simpan ke History</b> bila ingin melihat hasilnya lagi nanti, atau ambil Foto ulang.</li>
+      <li><b>Ambil Foto ulang</b> bila ingin mencoba foto lain.</li>
     </ol>
     <h3>Pertanyaan umum</h3>
     <details><summary>Jenis tanaman apa saja yang dikenali?</summary>
-      <p>Jagung, jambu biji, kentang, mangga, monstera, padi, paprika/cabai, dan tomat. Selain itu dianggap "Jenis lain".</p></details>
+      <p>Jagung, jambu biji, kentang, mangga, monstera, padi, paprika/cabai, dan tomat. Selain itu dianggap "Jenis lain". Rinciannya ada di tombol Jenis di pojok kanan atas.</p></details>
     <details><summary>Kenapa hasilnya "Tidak dikenali" atau "Belum pasti"?</summary>
       <p>Model kurang yakin dengan fotonya. Ulangi dengan satu daun, latar polos, dan cahaya yang cukup.</p></details>
     <details><summary>Apakah foto saya disimpan di server?</summary>
-      <p>Tidak. Foto hanya dikirim untuk dianalisis. History hanya tersimpan di peramban perangkat ini dan bisa Anda hapus kapan saja.</p></details>
+      <p>Tidak. Foto hanya dikirim untuk dianalisis dan tidak disimpan.</p></details>
     <details><summary>Seberapa akurat hasilnya?</summary>
       <p>Hasil hanya perkiraan dari model CNN dan bukan diagnosis ahli. Untuk keputusan penting, tanyakan ke penyuluh pertanian.</p></details>
   </div>
-</section>
-
-<!-- Layar 5: History -->
-<section id="history" class="layar halaman-teks">
-  <header class="bar-atas">
-    <button class="ikon-btn" data-kembali aria-label="Kembali"><span class="kotak"><svg><use href="#i-kembali"/></svg></span><span class="label">Kembali</span></button>
-    <h2 class="judul-halaman">History</h2>
-    <span class="ruang-ikon"></span>
-  </header>
-  <div class="isi-teks">
-    <ul id="daftar-history" class="kartu-history"></ul>
-    <button id="btn-hapus-semua" class="tombol hijau" hidden><svg class="ikon-kecil"><use href="#i-hapus"/></svg>Hapus semua</button>
-  </div>
-</section>
+</dialog>
 
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
