@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Klorofil: kenali jenis dan kesehatan daun</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Layar 1: Beranda -->
+<section id="beranda" class="layar aktif">
+  <button class="ikon-btn kiri" data-buka="tutorial"><span class="kotak"></span>Tutorial</button>
+  <button class="ikon-btn kanan" data-buka="history"><span class="kotak">&#8635;</span>History</button>
+  <div class="tengah">
+    <div class="logo">Klorofil</div>
+    <h1>Kenali jenis dan kesehatan daun dari satu foto</h1>
+    <p>Foto satu daun, lalu dapatkan perkiraan jenis tanaman dan apakah daunnya sehat atau sakit.</p>
+    <button id="btn-mulai" class="tombol">Mulai</button>
+  </div>
+</section>
+
+<!-- Layar 2: Kamera / Galeri -->
+<section id="kamera" class="layar">
+  <button class="ikon-btn kiri" data-layar="beranda"><span class="kotak"></span>Beranda</button>
+  <button class="ikon-btn kanan" data-buka="history"><span class="kotak">&#8635;</span>History</button>
+  <p class="tips">Tips foto: 1 daun, latar polos, cahaya cukup, tidak buram</p>
+  <div class="bingkai">
+    <video id="video" autoplay playsinline muted></video>
+    <p id="kamera-pesan" class="pesan" hidden></p>
+  </div>
+  <div class="baris-aksi">
+    <button id="btn-jepret" class="tombol">Ambil foto</button>
+    <label class="tombol kotak-galeri" for="file-galeri" title="Pilih dari galeri">Galeri</label>
+    <input id="file-galeri" type="file" accept="image/*" hidden>
+  </div>
+</section>
+
+<!-- Layar 3: Hasil -->
+<section id="hasil" class="layar">
+  <button class="ikon-btn kiri" data-layar="beranda"><span class="kotak"></span>Kembali ke beranda</button>
+  <h2 class="judul-hasil">Hasil</h2>
+  <div class="isi-hasil">
+    <figure class="gambar"><img id="gambar-hasil" alt="Foto daun yang dianalisis"></figure>
+    <div class="samping">
+      <p id="status" class="pesan" role="status">Menganalisis foto...</p>
+      <dl id="skor" hidden>
+        <div class="baris-skor">
+          <dt>Jenis</dt><dd id="jenis-teks"></dd>
+          <div class="bar"><span id="jenis-bar"></span></div><span id="jenis-persen" class="persen"></span>
+        </div>
+        <div class="baris-skor">
+          <dt>Kondisi</dt><dd id="kondisi-teks"></dd>
+          <div class="bar"><span id="kondisi-bar"></span></div><span id="kondisi-persen" class="persen"></span>
+        </div>
+      </dl>
+      <p id="dummy" class="catatan" hidden>Ini hasil contoh, model belum aktif di server.</p>
+      <button id="btn-simpan" class="tombol" disabled>Simpan ke History</button>
+      <button id="btn-ulang" class="tombol">Foto ulang</button>
+    </div>
+  </div>
+</section>
+
+<dialog id="tutorial">
+  <h2>Cara memakai</h2>
+  <ol>
+    <li>Tekan Mulai, lalu izinkan akses kamera, atau pilih foto dari Galeri.</li>
+    <li>Foto satu daun saja dengan latar polos dan cahaya cukup.</li>
+    <li>Tunggu hasil: jenis tanaman dan kondisi daun beserta tingkat keyakinannya.</li>
+  </ol>
+  <button class="tombol" data-tutup>Tutup</button>
+</dialog>
+
+<dialog id="history">
+  <h2>History</h2>
+  <ul id="daftar-history"></ul>
+  <button class="tombol" data-tutup>Tutup</button>
+</dialog>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

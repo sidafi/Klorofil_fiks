@@ -1,0 +1,68 @@
+:root {
+  --ink: #000;
+  --paper: #fff;
+  --redup: #737885;
+  --garis: 4px solid var(--ink);
+  --font: "SF Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--font); color: var(--ink); background: var(--paper); font-size: 1.25rem; }
+button, label { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.layar { display: none; min-height: 100%; position: relative; padding: 7rem 1.5rem 2rem; }
+.layar.aktif { display: block; }
+
+.ikon-btn { position: absolute; top: 1.5rem; background: none; border: 0; display: flex; flex-direction: column; gap: .4rem; align-items: center; font-size: 1.1rem; }
+.ikon-btn.kiri { left: 2rem; } .ikon-btn.kanan { right: 2rem; }
+.kotak { width: 55px; height: 55px; border: var(--garis); display: grid; place-items: center; font-size: 1.6rem; }
+
+.tengah { max-width: 651px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+.logo { width: min(398px, 100%); height: 258px; border: var(--garis); display: grid; place-items: center; font-size: 2rem; }
+h1 { font-size: 1.75rem; font-weight: 500; margin: .5rem 0 0; }
+.tengah p { margin: 0; line-height: 1.5; }
+
+.tombol { display: inline-grid; place-items: center; min-height: 50px; padding: .6rem 1.5rem; background: var(--paper); border: var(--garis); font-size: 1.25rem; }
+.tombol:disabled { border-color: var(--redup); color: var(--redup); cursor: not-allowed; }
+#btn-mulai { width: min(399px, 100%); }
+
+.tips { text-align: center; color: var(--redup); font-size: 1rem; margin: -3rem 0 1.5rem; }
+.bingkai { position: relative; width: min(500px, 100%); aspect-ratio: 3 / 2; margin: 0 auto; border: 4px dashed var(--ink); background: #f2f2f2; }
+.bingkai video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pesan { margin: 0; line-height: 1.5; }
+.bingkai .pesan { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; background: var(--paper); }
+.baris-aksi { display: flex; gap: 1.5rem; justify-content: center; align-items: stretch; margin-top: 2rem; flex-wrap: wrap; }
+.baris-aksi .tombol:first-child { width: min(399px, 100%); min-height: 105px; }
+.kotak-galeri { width: 105px; min-height: 105px !important; padding: 0 !important; }
+
+.judul-hasil { position: absolute; top: 1rem; right: 12%; font-size: 1.25rem; font-weight: 500; margin: 0; }
+.isi-hasil { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1100px; margin: 3rem auto 0; }
+.gambar { margin: 0; min-height: 320px; border: 4px dashed var(--ink); display: grid; place-items: center; overflow: hidden; }
+.gambar img { max-width: 100%; max-height: 420px; display: block; }
+.samping { display: flex; flex-direction: column; gap: 1.25rem; }
+.samping .tombol { min-height: 105px; }
+
+dl { margin: 0; display: grid; gap: .5rem; }
+.baris-skor { display: grid; grid-template-columns: 5.5rem 1fr; gap: .25rem .75rem; align-items: center; }
+dt { font-weight: 500; } dd { margin: 0; }
+.bar { grid-column: 1 / 2; height: 1rem; border: 2px solid var(--ink); }
+.bar span { display: block; height: 100%; width: 0; background: var(--ink); }
+.persen { justify-self: start; }
+.baris-skor .bar { grid-column: 1 / 2; } 
+.catatan { color: var(--redup); font-size: 1rem; margin: 0; }
+
+dialog { border: var(--garis); padding: 1.5rem 2rem; max-width: min(560px, 92vw); font-family: var(--font); }
+dialog::backdrop { background: rgb(0 0 0 / .45); }
+dialog h2 { margin-top: 0; }
+#daftar-history { list-style: none; padding: 0; margin: 0 0 1.5rem; display: grid; gap: .75rem; max-height: 50vh; overflow: auto; }
+#daftar-history li { display: flex; gap: .75rem; align-items: center; border-bottom: 2px solid var(--ink); padding-bottom: .5rem; }
+#daftar-history img { width: 56px; height: 56px; object-fit: cover; border: 2px solid var(--ink); }
+
+@media (max-width: 760px) {
+  .layar { padding-top: 8rem; }
+  .ikon-btn.kiri { left: 1rem; } .ikon-btn.kanan { right: 1rem; }
+  .tips { margin-top: -2rem; }
+  .isi-hasil { grid-template-columns: 1fr; }
+  .judul-hasil { right: 1.5rem; }
+}
