@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 MODEL_DIR = ROOT / "model"
 IMG_SIZE = 128
 THRESHOLD_JENIS = 0.85
-THRESHOLD_KESEHATAN = 0.70
+THRESHOLD_KESEHATAN = 0.80
 
 def load_image(file, size=IMG_SIZE):
     with Image.open(file) as im:
