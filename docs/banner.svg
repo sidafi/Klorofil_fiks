@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Klorofil: identifikasi jenis dan status kesehatan daun">
+  <rect width="1280" height="400" fill="#1a5459"/>
+  <path d="M0,290 C220,250 420,230 640,245 C880,262 1060,200 1280,215 V400 H0Z" fill="#7bbd5e"/>
+  <path d="M0,325 C260,290 480,285 720,300 C960,315 1120,262 1280,268 V400 H0Z" fill="#a1d683"/>
+  <path d="M0,368 C300,345 560,335 840,348 C1060,358 1180,340 1280,332 V400 H0Z" fill="#b5e48f"/>
+  <g transform="translate(900,24) scale(1)">
+    <polygon points="4,111 43,139 158,146 133,227 63,195" fill="#1ba60c"/>
+    <polygon points="147,45 222,73 253,157 239,178 133,227 158,146" fill="#4bd63b" stroke="#fffbf7" stroke-width="2" stroke-linejoin="round"/>
+    <polygon points="147,45 247,2 275,45 275,107 222,73" fill="#1ba60c"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#fffbf7">
+    <text x="90" y="128" font-size="110" font-weight="700">Klorofil</text>
+  </g>
+  <g font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="94" y="180" font-size="28" fill="#fffbf7">Satu foto daun, dua jawaban: jenis tanaman dan kondisinya.</text>
+    <text x="94" y="216" font-size="22" fill="#a1d683">One leaf photo, two answers: plant type and leaf health.</text>
+  </g>
+</svg>
